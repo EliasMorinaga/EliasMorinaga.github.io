@@ -8,6 +8,7 @@
 </head>
 <body>
 
+
   <nav>
     <a class="name" href="index.html">Elias Morinaga</a>
     <ul>
@@ -27,10 +28,11 @@
         <p class="tagline">Neuroscience MSc student at NTNU, Trondheim.</p>
         <div class="links">
           <!-- Replace the # with your real links, delete the ones you don't need -->
-          <a href="mailto:you@example.com">Email</a>
-          <a href="#">GitHub</a>
-          <a href="#">LinkedIn</a>
-          <a href="#">Google Scholar</a>
+          <button class="copy-email" data-email="elias.morinaga@gmail.com" title="Email">
+  ✉        <span class="label">elias.morinaga@gmail.com</span>
+          </button>
+          <a href="linkedin.com/in/eliasmorinaga">LinkedIn</a>
+          
           <a href="cv.pdf">CV (PDF)</a>
         </div>
       </div>
@@ -61,15 +63,36 @@
     </ul>
 
     <!-- ========== PROJECTS ========== -->
-    <!--<h2>Projects</h2>
+    <!--<h2>Projects</h2> 
     <p><strong>Project title</strong>: a short description of what it is and what you found.
       <a href="#">Link</a></p>
-    <p><strong>Another project</strong>: a short description.</p>
+    <p><strong>Another project</strong>: a short description.</p> -->
 
     
   </main>
 
   <footer>© 2026 Elias Morinaga</footer>
 
+<script>
+  document.querySelectorAll(".copy-email").forEach(btn => {
+    const label = btn.querySelector(".label");
+    const original = label.textContent;
+
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.email);
+        label.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          label.textContent = original;
+          btn.classList.remove("copied");
+        }, 1800);
+      } catch {
+        // If copying isn't allowed, open the mail app instead
+        window.location.href = "mailto:" + btn.dataset.email;
+      }
+    });
+  });
+</script>
 </body>
 </html>
