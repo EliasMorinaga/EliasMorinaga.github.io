@@ -5,7 +5,7 @@
   --text: #22201c;
   --muted: #6f6a62;
   --line: #e6e1d8;
-  --accent: #4373f8;
+  --accent: #006105;
   --serif: Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -17,7 +17,7 @@
     --text: #ece8e1;
     --muted: #9d978d;
     --line: #2f2c27;
-    --accent: #339ddb;
+    --accent: #147c06;
   }
 }
 
